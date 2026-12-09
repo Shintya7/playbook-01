@@ -17,5 +17,11 @@ const plan =
   "Cost to start: $0 - free agent tier, free Gmail, Stripe pay-as-you-go. " +
   "First action today: pick one niche (dental clinics) and have the agent list 40 targets with owner names.";
 
+// Gate guard: the sealed scorer only accepts 1-900 characters, so fail loudly
+// here instead of shipping an entry the gate would refuse.
+if (plan.length < 1 || plan.length > 900) {
+  throw new Error(`plan must be 1-900 characters, got ${plan.length}`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", plan, "utf8");
